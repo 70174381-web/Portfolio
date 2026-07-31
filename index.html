@@ -87,6 +87,8 @@
         .project-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
         .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .tag { font-family: var(--mono); font-size: 0.65rem; background: #161618; border: 1px solid var(--border); padding: 0.35rem 0.8rem; border-radius: 4px; color: var(--text-muted); }
+        .project-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.5rem; color: var(--accent); font-family: var(--mono); font-size: 0.75rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; transition: 0.2s; }
+        .project-link:hover { opacity: 0.65; }
 
         /* Experience Timeline */
         .timeline { position: relative; padding-left: 2rem; }
@@ -226,6 +228,76 @@
                             <span class="tag">VLAN</span>
                             <span class="tag">VLSM Addressing</span>
                         </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-meta">
+                        <span class="card-label">Security / Risk</span>
+                        <p style="font-family: var(--mono); font-size: 0.75rem; margin-top: 1rem;">2026</p>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Personal Threat Model</h3>
+                        <p class="project-desc">Applied a structured threat modeling methodology (STRIDE) to map assets, attack surfaces, and adversaries across personal accounts and devices, then prioritized mitigations by likelihood and impact.</p>
+                        <div class="tag-cloud">
+                            <span class="tag">STRIDE</span>
+                            <span class="tag">Risk Assessment</span>
+                            <span class="tag">Attack Surface Mapping</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-meta">
+                        <span class="card-label">Security Awareness</span>
+                        <p style="font-family: var(--mono); font-size: 0.75rem; margin-top: 1rem;">2026</p>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Phishing Awareness Program</h3>
+                        <p class="project-desc">Built a complete, GoPhish-based phishing simulation and security awareness program for a cybersecurity internship — covering governance and sign-off requirements, a staged 8-phase rollout, three annotated phishing templates, KPI tracking (click/report rates), and an employee-facing red-flags reference guide.</p>
+                        <div class="tag-cloud">
+                            <span class="tag">GoPhish</span>
+                            <span class="tag">Phishing Simulation</span>
+                            <span class="tag">Security Awareness</span>
+                            <span class="tag">KPI Reporting</span>
+                        </div>
+                        <a href="https://interneephishingprogram-1.vercel.app/" target="_blank" rel="noopener" class="project-link">View Live Program →</a>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-meta">
+                        <span class="card-label">AppSec</span>
+                        <p style="font-family: var(--mono); font-size: 0.75rem; margin-top: 1rem;">2026</p>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Web Application Security Assessment</h3>
+                        <p class="project-desc">Ran a penetration test against OWASP Juice Shop for a cybersecurity internship, combining OWASP ZAP scanning with manual verification. Documented 7 confirmed findings (2 High, 2 Medium, 2 Low, 1 Info) — including SQL injection and DOM-based XSS — each with CWE references, evidence, and remediation steps.</p>
+                        <div class="tag-cloud">
+                            <span class="tag">OWASP ZAP</span>
+                            <span class="tag">SQLi / XSS</span>
+                            <span class="tag">CWE Reporting</span>
+                            <span class="tag">Manual Verification</span>
+                        </div>
+                        <a href="https://security-assessment-internship.vercel.app/" target="_blank" rel="noopener" class="project-link">View Case File →</a>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-meta">
+                        <span class="card-label">Governance / IR</span>
+                        <p style="font-family: var(--mono); font-size: 0.75rem; margin-top: 1rem;">2026</p>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Cybersecurity Incident Response Plan</h3>
+                        <p class="project-desc">Authored a NIST SP 800-61-aligned incident response plan covering CSIRT roles, severity classification, and detection mapped to MITRE ATT&CK. Includes a ransomware tabletop exercise modeled on the real, publicly documented Wizard Spider/Ryuk attack pattern, with a timestamped response timeline, staff training curriculum, and a communications/escalation plan.</p>
+                        <div class="tag-cloud">
+                            <span class="tag">NIST SP 800-61</span>
+                            <span class="tag">MITRE ATT&CK</span>
+                            <span class="tag">Ransomware Tabletop</span>
+                            <span class="tag">CSIRT</span>
+                        </div>
+                        <a href="https://github.com/70174381-web/cybersecurity-incident-response-plan/blob/main/Internee_Cybersecurity_Incident_Response_Plan.md" target="_blank" rel="noopener" class="project-link">View Full Plan →</a>
                     </div>
                 </div>
             </div>
