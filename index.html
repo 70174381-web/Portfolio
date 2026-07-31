@@ -1,4 +1,313 @@
-{
-  "portfolio_content": "Complete HTML Portfolio for Fidia Batool",
-  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Fidia Batool | AI Business Development & Software Engineer</title>\n    <link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap\" rel=\"stylesheet\">\n    <style>\n        :root {\n            --bg: #030303;\n            --card-bg: #0a0a0b;\n            --border: #1a1a1b;\n            --accent: #10b981;\n            --accent-dim: rgba(16, 185, 129, 0.1);\n            --text: #f8fafc;\n            --text-muted: #94a3b8;\n            --mono: 'JetBrains Mono', monospace;\n            --sans: 'Plus Jakarta Sans', sans-serif;\n        }\n\n        * { box-sizing: border-box; margin: 0; padding: 0; }\n        html { scroll-behavior: smooth; }\n        body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; overflow-x: hidden; }\n\n        .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }\n        \n        /* Background Grid */\n        body::before {\n            content: ''; position: fixed; inset: 0; z-index: -1;\n            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);\n            background-size: 50px 50px;\n            mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);\n            opacity: 0.2;\n        }\n\n        /* Navigation */\n        nav { position: fixed; top: 1.5rem; width: 100%; z-index: 100; }\n        .nav-inner {\n            max-width: 700px; margin: 0 auto; background: rgba(10, 10, 11, 0.8); \n            backdrop-filter: blur(12px); border: 1px solid var(--border); \n            border-radius: 100px; padding: 0.6rem 1.5rem; display: flex; \n            justify-content: space-between; align-items: center;\n        }\n        .logo { font-weight: 800; font-size: 0.95rem; letter-spacing: -1px; }\n        .logo span { color: var(--accent); }\n        .nav-links { display: flex; gap: 1.5rem; list-style: none; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }\n        .nav-links a { color: var(--text-muted); text-decoration: none; transition: 0.2s; }\n        .nav-links a:hover { color: var(--accent); }\n\n        /* Hero */\n        .hero { padding: 12rem 0 6rem; text-align: center; }\n        .badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent-dim); border: 1px solid var(--accent); color: var(--accent); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.75rem; font-weight: 600; margin-bottom: 2rem; }\n        .live-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite; }\n        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }\n\n        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; line-height: 1; letter-spacing: -3px; margin-bottom: 1.5rem; }\n        .hero h1 span { color: var(--accent); }\n        .hero p { max-width: 700px; font-size: 1.2rem; color: var(--text-muted); margin: 0 auto 3rem; }\n\n        .btn-group { display: flex; gap: 1rem; justify-content: center; }\n        .btn { padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: 0.3s; }\n        .btn-primary { background: var(--accent); color: #000; }\n        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -10px var(--accent); }\n        .btn-secondary { border: 1px solid var(--border); color: var(--text); }\n        .btn-secondary:hover { background: var(--border); }\n\n        /* Bento Grid */\n        .section-header { margin-bottom: 3rem; }\n        .section-header h2 { font-size: 2rem; font-weight: 800; letter-spacing: -1px; }\n        \n        .bento-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin-bottom: 8rem; }\n        .bento-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: 0.3s; }\n        .bento-card:hover { border-color: var(--accent); }\n        .card-label { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); text-transform: uppercase; display: block; margin-bottom: 1rem; }\n        \n        .bento-1 { grid-column: span 4; }\n        .bento-2 { grid-column: span 2; }\n        .bento-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }\n        .bento-card p { font-size: 0.95rem; color: var(--text-muted); }\n\n        /* Projects */\n        .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }\n        .project-item { display: grid; grid-template-columns: 1fr 2fr; background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }\n        .project-meta { padding: 2.5rem; border-right: 1px solid var(--border); background: #080809; }\n        .project-content { padding: 2.5rem; }\n        .project-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }\n        .project-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }\n        .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }\n        .tag { font-family: var(--mono); font-size: 0.65rem; background: #161618; border: 1px solid var(--border); padding: 0.35rem 0.8rem; border-radius: 4px; color: var(--text-muted); }\n\n        /* Experience Timeline */\n        .timeline { position: relative; padding-left: 2rem; }\n        .timeline::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 1px; background: var(--border); }\n        .timeline-item { position: relative; margin-bottom: 4rem; }\n        .timeline-item::before { content: ''; position: absolute; left: -2.35rem; top: 0.5rem; width: 11px; height: 11px; background: var(--accent); border-radius: 50%; border: 3px solid var(--bg); }\n        .timeline-date { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); margin-bottom: 0.5rem; }\n        .timeline-role { font-size: 1.25rem; font-weight: 700; }\n        .timeline-org { font-weight: 600; color: var(--text-muted); margin-bottom: 1rem; }\n\n        /* Marquee Certs */\n        .marquee { overflow: hidden; white-space: nowrap; padding: 2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #050505; }\n        .marquee-content { display: inline-flex; animation: scroll 40s linear infinite; }\n        @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }\n        .cert-item { margin: 0 2rem; font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted); }\n        .cert-item strong { color: var(--accent); }\n\n        footer { padding: 6rem 0 3rem; text-align: center; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }\n        .footer-socials { display: flex; gap: 2rem; justify-content: center; margin-top: 2rem; }\n        .footer-socials a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); }\n\n        @media (max-width: 768px) {\n            .bento-grid, .project-item { grid-template-columns: 1fr; }\n            .bento-1, .bento-2 { grid-column: span 6; }\n            .project-meta { border-right: none; border-bottom: 1px solid var(--border); }\n            .nav-inner { width: 95%; }\n            .hero h1 { font-size: 2.8rem; }\n        }\n    </style>\n</head>\n<body>\n\n    <nav>\n        <div class=\"nav-inner\">\n            <div class=\"logo\">FIDIA<span>.</span>BATOOL</div>\n            <ul class=\"nav-links\">\n                <li><a href=\"#about\">About</a></li>\n                <li><a href=\"#projects\">Works</a></li>\n                <li><a href=\"#experience\">Experience</a></li>\n            </ul>\n        </div>\n    </nav>\n\n    <div class=\"container\">\n        \n        <!-- HERO -->\n        <header class=\"hero\">\n            <div class=\"badge\">\n                <span class=\"live-dot\"></span>\n                AI Business Development Intern\n            </div>\n            <h1>Engineering Systems,<br>Strategizing <span>Growth.</span></h1>\n            <p>\n                A Software Engineering student at UoL bridging the gap between technical infrastructure and AI-driven business strategy. Focused on building solo AI agents, enterprise-grade networks, and robust database systems.\n            </p>\n            <div class=\"btn-group\">\n                <a href=\"mailto:vendelduver17@gmail.com\" class=\"btn btn-primary\">Hire Me</a>\n                <a href=\"#projects\" class=\"btn btn-secondary\">View Projects</a>\n            </div>\n        </header>\n\n        <!-- ABOUT BENTO -->\n        <section class=\"bento-grid\" id=\"about\">\n            <div class=\"bento-card bento-1\">\n                <span class=\"card-label\">The Core</span>\n                <h3>Software Engineering & Strategy</h3>\n                <p>Third-year Software Engineering student at the University of Lahore with hands-on experience building end-to-end software and AI-integrated applications. I bring strong independent problem-solving skills to every project.</p>\n            </div>\n            <div class=\"bento-card bento-2\">\n                <span class=\"card-label\">Status</span>\n                <h3>UoL 2028</h3>\n                <p>Pursuing BSc in Software Engineering with an emphasis on Backend & Network Admin.</p>\n            </div>\n            <div class=\"bento-card bento-2\">\n                <span class=\"card-label\">Skillset</span>\n                <h3>AI & Python</h3>\n                <p>Node.js, REST APIs, Gemini/Claude integration, and Python scripting for automation.</p>\n            </div>\n            <div class=\"bento-card bento-1\">\n                <span class=\"card-label\">Infrastructure</span>\n                <h3>Network Architecture</h3>\n                <p>Validated experience in OSPF routing, VLAN segmentation, and Cisco Packet Tracer configurations for retail enterprise environments.</p>\n            </div>\n        </section>\n\n        <!-- PROJECTS -->\n        <section id=\"projects\" style=\"margin-bottom: 8rem;\">\n            <div class=\"section-header\">\n                <h2>Selected Technical Works</h2>\n            </div>\n            <div class=\"projects-list\">\n                <div class=\"project-item\">\n                    <div class=\"project-meta\">\n                        <span class=\"card-label\">Solo Project</span>\n                        <p style=\"font-family: var(--mono); font-size: 0.75rem; margin-top: 1rem;\">July 2026</p>\n                    </div>\n                    <div class=\"project-content\">\n                        <h3 class=\"project-title\">Meeting to Action — AI Slack Agent</h3>\n                        <p class=\"project-desc\">Built a solo agent that extracts action items from notes using Gemini API. Includes Google Sheets persistence, Block Kit approval flows, and duplicate detection. Successfully deployed with Socket Mode.</p>\n                        <div class=\"tag-cloud\">\n                            <span class=\"tag\">Node.js</span>\n                            <span class=\"tag\">Gemini API</span>\n                            <span class=\"tag\">Bolt SDK</span>\n                            <span class=\"tag\">Google Sheets API</span>\n                        </div>\n                    </div>\n                </div>\n\n                <div class=\"project-item\">\n                    <div class=\"project-meta\">\n                        <span class=\"card-label\">SQL / Backend</span>\n                        <p style=\"font-family: var(--mono); font-size: 0.75rem; margin-top: 1rem;\">DBMS Core</p>\n                    </div>\n                    <div class=\"project-content\">\n                        <h3 class=\"project-title\">Global Debt Analysis System</h3>\n                        <p class=\"project-desc\">Designed a 7-table relational database for tracking global debt indicators across 100+ countries. Implemented 3-tier Role-Based Access Control (RBAC) and complex JOIN-based financial reporting.</p>\n                        <div class=\"tag-cloud\">\n                            <span class=\"tag\">SQL</span>\n                            <span class=\"tag\">DBMS</span>\n                            <span class=\"tag\">RBAC</span>\n                            <span class=\"tag\">EER Design</span>\n                        </div>\n                    </div>\n                </div>\n\n                <div class=\"project-item\">\n                    <div class=\"project-meta\">\n                        <span class=\"card-label\">Networking</span>\n                        <p style=\"font-family: var(--mono); font-size: 0.75rem; margin-top: 1rem;\">Jan 2026</p>\n                    </div>\n                    <div class=\"project-content\">\n                        <h3 class=\"project-title\">Fresh Mart Enterprise Network</h3>\n                        <p class=\"project-desc\">Configured a multi-branch hub-and-spoke retail network. Implemented OSPF dynamic routing, VLAN segmentation for POS security, and DHCP automation for scalable IP management.</p>\n                        <div class=\"tag-cloud\">\n                            <span class=\"tag\">Cisco Packet Tracer</span>\n                            <span class=\"tag\">OSPF Area 0</span>\n                            <span class=\"tag\">VLAN</span>\n                            <span class=\"tag\">VLSM Addressing</span>\n                        </div>\n                    </div>\n                </div>\n            </div>\n        </section>\n\n        <!-- EXPERIENCE -->\n        <section id=\"experience\" style=\"margin-bottom: 8rem;\">\n            <div class=\"section-header\">\n                <h2>Experience Timeline</h2>\n            </div>\n            <div class=\"timeline\">\n                <div class=\"timeline-item\">\n                    <div class=\"timeline-date\">JULY 2026 – PRESENT</div>\n                    <div class=\"timeline-role\">AI Business Development Intern</div>\n                    <div class=\"timeline-org\">Rawaan (Remote)</div>\n                    <p style=\"color: var(--text-muted); font-size: 0.95rem;\">Benchmarking competitive pricing/positioning in Pakistan's dairy market. Developing cost feasibility models for milk testing kits and creating leadership-ready investor pitches.</p>\n                </div>\n                <div class=\"timeline-item\">\n                    <div class=\"timeline-date\">MAY 2026</div>\n                    <div class=\"timeline-role\">Data Science Simulation</div>\n                    <div class=\"timeline-org\">British Airways (Remote)</div>\n                    <p style=\"color: var(--text-muted); font-size: 0.95rem;\">Built predictive buyer behavior models and analyzed passenger review data for Heathrow Terminal 3 eligibility criteria.</p>\n                </div>\n                <div class=\"timeline-item\">\n                    <div class=\"timeline-date\">JULY 2025</div>\n                    <div class=\"timeline-role\">Technology Job Simulation</div>\n                    <div class=\"timeline-org\">Deloitte (Remote)</div>\n                    <p style=\"color: var(--text-muted); font-size: 0.95rem;\">Completed coding/debugging exercises and designed structured data dashboard specifications for enterprise environments.</p>\n                </div>\n            </div>\n        </section>\n\n    </div>\n\n    <!-- MARQUEE -->\n    <div class=\"marquee\">\n        <div class=\"marquee-content\">\n            <span class=\"cert-item\"><strong>Mastercard</strong> Cybersecurity Simulation</span>\n            <span class=\"cert-item\"><strong>UNICEF</strong> Data End Harmful Practices</span>\n            <span class=\"cert-item\"><strong>HP LIFE</strong> AI for Business Professionals</span>\n            <span class=\"cert-item\"><strong>Google</strong> Workspace: Docs Part 1</span>\n            <span class=\"cert-item\"><strong>Microsoft</strong> Word 2019 Associate</span>\n            <span class=\"cert-item\"><strong>Reuters</strong> Digital Journalism</span>\n            <!-- Repeat for loop -->\n            <span class=\"cert-item\"><strong>Mastercard</strong> Cybersecurity Simulation</span>\n            <span class=\"cert-item\"><strong>UNICEF</strong> Data End Harmful Practices</span>\n            <span class=\"cert-item\"><strong>HP LIFE</strong> AI for Business Professionals</span>\n            <span class=\"cert-item\"><strong>Google</strong> Workspace: Docs Part 1</span>\n            <span class=\"cert-item\"><strong>Microsoft</strong> Word 2019 Associate</span>\n            <span class=\"cert-item\"><strong>Reuters</strong> Digital Journalism</span>\n        </div>\n    </div>\n\n    <footer>\n        <div class=\"container\">\n            <p>© 2026 Fidia Batool — Software Engineer & Strategist</p>\n            <p style=\"margin-top: 0.5rem;\">Lahore, Pakistan</p>\n            <div class=\"footer-socials\">\n                <a href=\"mailto:vendelduver17@gmail.com\">Email</a>\n                <a href=\"#\">LinkedIn</a>\n                <a href=\"#\">GitHub</a>\n            </div>\n        </div>\n    </footer>\n\n</body>\n</html>"
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fidia Batool | AI Business Development Intern</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b; 
+            --card-bg: #121217;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(16, 185, 129, 0.3); 
+            --primary: #10b981; 
+            --primary-glow: rgba(16, 185, 129, 0.15);
+            --text-main: #fafafa;
+            --text-dim: #a1a1aa; 
+            --mono: 'JetBrains Mono', monospace;
+            --sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background: var(--bg); 
+            color: var(--text-main); 
+            font-family: var(--sans); 
+            line-height: 1.6; 
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .grid-overlay {
+            position: fixed; inset: 0;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.02) 1px, transparent 0);
+            background-size: 40px 40px;
+            pointer-events: none; z-index: -1;
+        }
+
+        .glow {
+            position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+            width: 100%; height: 400px;
+            background: radial-gradient(circle at 50% 0%, var(--primary-glow), transparent 70%);
+            pointer-events: none; z-index: -1;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+        nav {
+            position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%);
+            z-index: 1000; width: 90%; max-width: 650px;
+        }
+        .nav-inner {
+            background: rgba(18, 18, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 0.5rem 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-logo { font-weight: 800; font-size: 0.9rem; letter-spacing: -0.02em; }
+        .nav-logo span { color: var(--primary); }
+        .nav-links { display: flex; gap: 1.25rem; list-style: none; }
+        .nav-links a { 
+            color: var(--text-dim); text-decoration: none; font-size: 0.8rem; 
+            font-weight: 500; transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .hero { padding: 12rem 0 6rem; text-align: center; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 0.4rem 1rem; border-radius: 100px;
+            font-size: 0.75rem; color: var(--primary); font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        .live-dot {
+            width: 6px; height: 6px; background: var(--primary); border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+
+        h1 { font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 1.5rem; }
+        h1 span { color: var(--primary); }
+        .hero-desc { color: var(--text-dim); font-size: 1.15rem; max-width: 700px; margin: 0 auto 2.5rem; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.75rem;
+            padding: 0.8rem 1.8rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+            text-decoration: none; transition: 0.3s;
+        }
+        .btn-primary { background: var(--primary); color: #000; }
+        .btn-primary:hover { background: #34d399; transform: translateY(-2px); }
+        .btn-secondary { border: 1px solid var(--border); color: var(--text-main); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.05); }
+
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 3rem; }
+        .bento-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 6rem;
+        }
+        .bento-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            padding: 2rem; border-radius: 16px; transition: 0.3s;
+        }
+        .bento-card:hover { border-color: var(--border-hover); background: #16161d; }
+        .bento-card h3 { font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--primary); }
+        .bento-card p { font-size: 0.9rem; color: var(--text-dim); }
+        .bento-1 { grid-column: span 2; }
+        .bento-2 { grid-column: span 1; }
+
+        .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .project-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+            transition: 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .project-card:hover { transform: translateY(-5px); border-color: var(--border-hover); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5); }
+        .project-header {
+            padding: 1rem 1.5rem; background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid var(--border); display: flex; justify-content: space-between;
+            font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim);
+        }
+        .project-body { padding: 2rem; }
+        .project-body h4 { font-size: 1.25rem; margin-bottom: 1rem; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+        .tag {
+            font-size: 0.7rem; padding: 0.2rem 0.6rem; background: rgba(255,255,255,0.05);
+            border-radius: 4px; color: var(--text-dim); font-family: var(--mono);
+        }
+
+        .skills-container {
+            display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;
+        }
+        .skill-chip {
+            padding: 0.5rem 1.2rem; background: var(--card-bg);
+            border: 1px solid var(--border); border-radius: 100px;
+            font-size: 0.85rem; color: var(--text-dim); transition: 0.2s;
+        }
+        .skill-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+        .timeline-item {
+            padding-left: 2rem; border-left: 1px solid var(--border);
+            position: relative; padding-bottom: 3rem;
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -5px; top: 0;
+            width: 9px; height: 9px; background: var(--primary); border-radius: 50%;
+        }
+        .timeline-item.recent::before {
+            box-shadow: 0 0 10px var(--primary);
+        }
+        .timeline-date { font-family: var(--mono); font-size: 0.75rem; color: var(--primary); margin-bottom: 0.5rem; }
+
+        footer {
+            padding: 4rem 0; text-align: center; border-top: 1px solid var(--border);
+            margin-top: 6rem; color: var(--text-dim); font-size: 0.8rem;
+        }
+
+        .reveal { opacity: 0; transform: translateY(20px); transition: 0.6s all ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .bento-grid, .projects-grid { grid-template-columns: 1fr; }
+            .bento-1 { grid-column: span 1; }
+            h1 { font-size: 2.8rem; }
+            nav { width: 95%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-overlay"></div>
+    <div class="glow"></div>
+
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-logo">FIDIA<span>.</span>BATOOL</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+            </ul>
+            <a href="mailto:fidia.batool18@gmail.com" class="btn btn-primary" style="padding: 0.4rem 1rem; font-size: 0.75rem;">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HERO -->
+        <header class="hero">
+            <div class="badge">
+                <span class="live-dot"></span>
+                Active: AI Business Development Intern
+            </div>
+            <h1>AI Business Development Intern<br>& <span>Systems Engineer.</span></h1>
+            <p class="hero-desc">Bridging the gap between advanced ICT infrastructure and AI-driven business growth. Focused on building scalable networks and intelligent business workflows.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#experience" class="btn btn-secondary">Timeline</a>
+            </div>
+        </header>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="reveal">
+            <h2 class="section-title">Experience & Education</h2>
+            <div class="timeline">
+                <!-- NEW RECENT DESIGNATION -->
+                <div class="timeline-item recent">
+                    <div class="timeline-date">JULY 2026 — PRESENT</div>
+                    <h4>AI Business Development Intern</h4>
+                    <p style="color: var(--primary); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem;">Current Role</p>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">Leveraging AI technologies to drive business growth, identifying automation opportunities, and bridging technical infrastructure with commercial strategies.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">MAY 2026</div>
+                    <h4>Cybersecurity Job Simulation</h4>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">Mastercard / Forage. Designed phishing simulations and analyzed organizational security awareness metrics.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">MAY 2026</div>
+                    <h4>Data Science Job Simulation</h4>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">British Airways / Forage. Built predictive models for customer behavior and analyzed large-scale review datasets.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2024 — PRESENT</div>
+                    <h4>BSc Software Engineering</h4>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">University of Lahore. Expected 2028. Core focus on Networking, DBMS, and Systems Architecture.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="reveal" style="margin-top: 6rem;">
+            <h2 class="section-title">Selected Technical Works</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <span>AI_AGENT</span>
+                        <span>01 / 04</span>
+                    </div>
+                    <div class="project-body">
+                        <h4>Meeting to Action — AI Slack Agent</h4>
+                        <p style="color: var(--text-dim); font-size: 0.9rem;">A real-time AI agent using Gemini API to extract action items from meetings and automate logging.</p>
+                        <div class="project-tags">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Gemini API</span>
+                            <span class="tag">Slack SDK</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <span>NETWORK_ENG</span>
+                        <span>02 / 04</span>
+                    </div>
+                    <div class="project-body">
+                        <h4>FreshMart Enterprise Network</h4>
+                        <p style="color: var(--text-dim); font-size: 0.9rem;">Designed a multi-branch network with OSPF Area 0, VLAN segmentation, and PCI-DSS payment isolation.</p>
+                        <div class="project-tags">
+                            <span class="tag">Cisco Packet Tracer</span>
+                            <span class="tag">OSPF</span>
+                            <span class="tag">Router-on-a-Stick</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" style="margin-top: 6rem; text-align: center;" class="reveal">
+            <h2 class="section-title">Technical Stack</h2>
+            <div class="skills-container">
+                <span class="skill-chip">AI Strategy</span>
+                <span class="skill-chip">Business Automation</span>
+                <span class="skill-chip">Cisco Networking</span>
+                <span class="skill-chip">Python</span>
+                <span class="skill-chip">MySQL</span>
+                <span class="skill-chip">Cloud Security</span>
+                <span class="skill-chip">Technical Documentation</span>
+                <span class="skill-chip">OSPF Routing</span>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Fidia Batool — AI Business Development & Systems Engineering</p>
+            <p style="margin-top: 1rem; color: var(--primary);">fidia.batool18@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
